@@ -14,7 +14,7 @@ same white balance across a set. Leave a little empty space around the bag; I cr
 
 ## A. Must-have before launch
 
-### A1. Matte aluminium foil bag (Films section, 4th card)
+### A1. Matte aluminium foil bag (Films section, 4th card): DONE 2026-12-08, `film-foil.webp`
 - **Where it shows:** "Your design, on four films", next to White / Clear / Kraft. A metallic swatch fills this spot for now.
 - **Bag:** Spout Side Bag Medium, matte aluminium foil, unprinted, cap on.
 - **Format:** portrait **3:4**.
