@@ -26,8 +26,8 @@ same white balance across a set. Leave a little empty space around the bag; I cr
   contrast and stop the foil going flat grey. No hard spotlights: they show every crease.
 - **Watch for:** fingerprints and creases on the foil. Wipe it with a microfibre cloth before shooting.
 
-### A2. Powder use case (Applications section, "Powders" card)
-- **Where it shows:** "Made for what's inside", third card, after Liquids (juice) and Gels & creams (pink bag). An icon fills it for now.
+### A2. Powder use case (Applications section, "Powders" card): DONE 2026-12-08, `use-milk-tea.webp`
+- **Where it shows:** "Made for what's inside", third card, after Liquids (orange juice bag) and Gels & creams (pink bag).
 - **Bag:** Spout Center Bag Small, white or kraft, cap on.
 - **Props:** a small pile of a light-coloured powder (milk powder, protein, flour or coffee) and a wooden or
   steel scoop, about a spoonful spilled in front of the bag.

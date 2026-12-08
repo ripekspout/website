@@ -29,22 +29,26 @@
   window.addEventListener('beforeprint', revealAll);
 })();
 
-/* Hero bag: shifts gently as the mouse moves, against the mouse's direction, which gives a sense of depth
-   (the same idea as the Pixy hero artwork). Mouse and trackpad only, and never with reduced motion.
+/* Hero bags: shift gently as the mouse moves, against the mouse's direction, which gives a sense of depth
+   (the same idea as the Pixy hero artwork). Each bag moves by its data-depth: the coffee bag behind moves
+   least, the apple pouch in front most. Mouse and trackpad only, and never with reduced motion.
    The up-and-down drift is a CSS animation on the picture inside, so the two movements don't clash. */
 (() => {
-  const mover = document.querySelector('.hero-float-move');
-  if (!mover || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  const hero = mover.closest('.hero');
+  const movers = [...document.querySelectorAll('.hero-float-move')];
+  if (!movers.length || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const depths = movers.map(mover => parseFloat(mover.dataset.depth) || 1);
+  const hero = movers[0].closest('.hero');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const reach = { x: 24, y: 16 }; // furthest the bag moves from its place, in pixels
+  const reach = { x: 24, y: 16 }; // furthest a bag of depth 1 moves from its place, in pixels
   const target = { x: 0, y: 0 }, now = { x: 0, y: 0 };
   let frame = 0;
   function step() {
     // Ease toward the target a little each frame, so the bag trails the mouse smoothly.
     now.x += (target.x - now.x) * .07;
     now.y += (target.y - now.y) * .07;
-    mover.style.transform = `translate3d(${now.x.toFixed(2)}px, ${now.y.toFixed(2)}px, 0)`;
+    movers.forEach((mover, i) => {
+      mover.style.transform = `translate3d(${(now.x * depths[i]).toFixed(2)}px, ${(now.y * depths[i]).toFixed(2)}px, 0)`;
+    });
     frame = Math.abs(target.x - now.x) + Math.abs(target.y - now.y) > .05 ? requestAnimationFrame(step) : 0;
   }
   function aim(x, y) {

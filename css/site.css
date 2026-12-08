@@ -90,16 +90,27 @@ body.menu-open{overflow:hidden}
 .circle svg{position:absolute;inset:0;animation:spin 14s linear infinite;fill:var(--base)}
 .circle b{width:56px;height:56px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;font-size:20px}
 @keyframes spin{to{transform:rotate(360deg)}}
-/* hero floating bag: a cut-out photo that drifts up and down (CSS) and shifts with the mouse (motion.js).
-   It sits between the intro text and the scroll circle and rises beside the heading's short last line, the one
-   spot that stays clear in both languages; the longer Indonesian heading fills the space above it. */
+/* hero floating bags: three cut-out photos that drift up and down (CSS) and shift with the mouse (motion.js).
+   They sit between the intro text and the scroll circle and rise beside the heading's short last line, the one
+   spot that stays clear in both languages; the longer Indonesian heading fills the space above it.
+   The white bag is the anchor. The apple pouch, in front, floats up and to its left, in the gap after the
+   heading's last line; it is placed from the top of the row because the row's top edge is at the same height in
+   both languages (the Indonesian text below runs longer, which makes the row taller). The coffee bag, behind,
+   sits to the right, above the scroll circle. Every size and offset is a share of the white bag's height (--h),
+   so the group scales as one. */
 .hero-row{position:relative}
 .hero-row > div:not(.hero-float){position:relative;z-index:1}
-.hero-float{position:absolute;right:calc(140px + clamp(24px,3vw,56px));bottom:36px;pointer-events:none}
-.hero-float-move{will-change:transform}
-.hero-float img{display:block;height:min(26vw,380px);width:auto;filter:drop-shadow(0 28px 34px rgba(0,0,0,.35));animation:bag-float 7s ease-in-out infinite}
-.hero-float::after{content:"";position:absolute;left:14%;right:14%;bottom:-38px;height:24px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.42),transparent);animation:bag-shadow 7s ease-in-out infinite}
-@keyframes bag-float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-22px) rotate(-2deg) scale(1.02)}}
+.hero-float{position:absolute;inset:0;pointer-events:none;--h:min(26vw,380px);--bag-right:calc(140px + clamp(24px,3vw,56px))}
+.hero-float-move{position:absolute;will-change:transform}
+.hf-bag{right:var(--bag-right);bottom:36px;z-index:2}
+.hf-coffee{right:calc(var(--bag-right) - var(--h) * .40);bottom:calc(36px + var(--h) * .40);z-index:1}
+.hf-apple{right:calc(var(--bag-right) + var(--h) * .62);top:calc(var(--h) * -.30);z-index:3}
+.hero-float img{display:block;width:auto;filter:drop-shadow(0 28px 34px rgba(0,0,0,.35));animation:bag-float var(--time,7s) ease-in-out var(--delay,0s) infinite}
+.hf-bag img{height:var(--h)}
+.hf-coffee img{height:calc(var(--h) * .60);--tilt:6deg;--time:8.5s;--delay:-2.5s}
+.hf-apple img{height:calc(var(--h) * .40);--tilt:-9deg;--time:6s;--delay:-4s}
+.hf-bag::after{content:"";position:absolute;left:14%;right:14%;bottom:-38px;height:24px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.42),transparent);animation:bag-shadow 7s ease-in-out infinite}
+@keyframes bag-float{0%,100%{transform:translateY(0) rotate(var(--tilt,-5deg))}50%{transform:translateY(-22px) rotate(calc(var(--tilt,-5deg) + 3deg)) scale(1.02)}}
 @keyframes bag-shadow{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.8);opacity:.55}}
 .hero-photo{margin-top:64px;position:relative;border-radius:36px;overflow:hidden;background:#0b2f22}
 .hero-photo img{width:100%;aspect-ratio:16/9;object-fit:cover}
@@ -220,8 +231,6 @@ body.menu-open{overflow:hidden}
 .use div{position:absolute;inset:auto 0 0 0;padding:28px;background:linear-gradient(to top,rgba(15,31,24,.85),transparent)}
 .use h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(30px,3vw,42px);line-height:1}
 .use p{font-size:15px;opacity:.82;margin-top:6px}
-.use-empty{display:grid;place-items:center;background:radial-gradient(90% 70% at 50% 35%,#1d5a46,var(--forest))}
-.use-empty svg{width:96px;height:96px;opacity:.35;margin-bottom:80px}
 
 /* faq */
 .faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
@@ -279,7 +288,8 @@ body.menu-open{overflow:hidden}
 .reveal-pending{opacity:0;transform:translateY(36px)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .circle svg,.hero-float img,.hero-float::after{animation:none}
+  .circle svg,.hero-float img,.hf-bag::after{animation:none}
+  .hero-float img{transform:rotate(var(--tilt,-5deg))}
   [data-reveal],.btn,.bag-tab-face,.film img{transition:none}
   .reveal-pending{opacity:1;transform:none}
 }

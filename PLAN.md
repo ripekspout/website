@@ -26,7 +26,7 @@ Pixy home-4 ("Stylish / Corporate"), designing it in Figma first, then building 
 - Photos in `assets/photos/` (WebP). A light logo `assets/repack-logo-light.png` was made for dark backgrounds.
 - Sections: hero (range photo) → why → products + 3D configurator → counters → films → applications →
   FAQ → contact/enquiry → footer. The old one-page About section is left out until there is copy.
-- Placeholders still in: powders photo. See `PHOTO-SHOTLIST.md`. The four film photos are in (2026-12-08).
+- No photo placeholders left: the four film photos and the powders photo are in (2026-12-08). See `PHOTO-SHOTLIST.md`.
 - `vercel.json` + `.vercelignore` ready. Not deployed yet.
 
 ---
