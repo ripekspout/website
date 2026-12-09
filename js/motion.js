@@ -72,17 +72,19 @@
   window.addEventListener('beforeprint', revealAll);
 })();
 
-/* Hero bags: shift gently as the mouse moves, against the mouse's direction, which gives a sense of depth
-   (the same idea as the Pixy hero artwork). Each bag moves by its data-depth: the coffee bag behind moves
-   least, the apple pouch in front most. Mouse and trackpad only, and never with reduced motion.
-   The up-and-down drift is a CSS animation on the picture inside, so the two movements don't clash. */
+/* Hero bags: shift a few pixels as the mouse moves, against the mouse's direction, which gives a sense of depth
+   (the same idea as the Pixy hero artwork) while the group still reads as one piece. Each bag moves by its
+   data-depth: about 4px for the two behind, about 6px for the apple pouch in front. Mouse and trackpad only, only
+   on wide screens (on smaller ones the bags stand still under the heading), and never with reduced motion.
+   The group's entrance and drift are CSS animations on the wrapper around the bags, so the movements don't clash. */
 (() => {
   const movers = [...document.querySelectorAll('.hero-float-move')];
   if (!movers.length || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const depths = movers.map(mover => parseFloat(mover.dataset.depth) || 1);
   const hero = movers[0].closest('.hero');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const reach = { x: 24, y: 16 }; // furthest a bag of depth 1 moves from its place, in pixels
+  const wide = window.matchMedia('(min-width: 1200px)');
+  const reach = { x: 4.5, y: 3 }; // furthest a bag of depth 1 moves from its place, in pixels
   const target = { x: 0, y: 0 }, now = { x: 0, y: 0 };
   let frame = 0;
   function step() {
@@ -101,12 +103,13 @@
   // Listened for on the whole page, not just the hero: the fixed top bar sits over the hero, and moving onto
   // it would otherwise count as leaving the hero and snap the bag back to the middle.
   document.addEventListener('pointermove', event => {
-    if (reduce.matches || event.pointerType !== 'mouse') return;
+    if (reduce.matches || !wide.matches || event.pointerType !== 'mouse') return;
     if (hero.getBoundingClientRect().bottom < 0) return; // hero scrolled out of view: nothing to move
     aim(-(event.clientX / window.innerWidth - .5) * 2 * reach.x, -(event.clientY / window.innerHeight - .5) * 2 * reach.y);
   });
   document.documentElement.addEventListener('mouseleave', () => aim(0, 0)); // the mouse left the window
   reduce.addEventListener('change', event => { if (event.matches) aim(0, 0); });
+  wide.addEventListener('change', event => { if (!event.matches) aim(0, 0); }); // window narrowed: back to still
 })();
 
 /* FAQ: answers slide open and closed instead of snapping (like motion-primitives' Accordion). Each question is still
