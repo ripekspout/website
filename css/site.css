@@ -104,7 +104,7 @@ body.menu-open{overflow:hidden}
 .hero-float-move{position:absolute;will-change:transform}
 .hf-bag{right:var(--bag-right);bottom:36px;z-index:2}
 .hf-coffee{right:calc(var(--bag-right) - var(--h) * .40);bottom:calc(36px + var(--h) * .40);z-index:1}
-.hf-apple{right:calc(var(--bag-right) + var(--h) * .62);top:calc(var(--h) * -.30);z-index:3}
+.hf-apple{right:calc(var(--bag-right) + var(--h) * .58);top:calc(var(--h) * -.30);z-index:3}
 .hero-float img{display:block;width:auto;filter:drop-shadow(0 28px 34px rgba(0,0,0,.35));animation:bag-float var(--time,7s) ease-in-out var(--delay,0s) infinite}
 .hf-bag img{height:var(--h)}
 .hf-coffee img{height:calc(var(--h) * .60);--tilt:6deg;--time:8.5s;--delay:-2.5s}
