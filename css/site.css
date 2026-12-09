@@ -81,6 +81,15 @@ body.menu-open{overflow:hidden}
 .hero{padding-top:150px;padding-bottom:var(--sec);overflow:hidden}
 .hero h1{font-size:clamp(54px,9.4vw,150px)}
 .hero h1 em{font-style:normal;color:var(--lime)}
+/* hero heading words (motion.js wraps each word): rise out of a blur one after another. Until the script has wrapped
+   them the heading is held hidden, but only when JavaScript is running (the "js" class set in the <head>), and never
+   for more than 2 seconds, so a failed script can't leave the page without its heading. */
+.hero h1 .word{display:inline-block;animation:word-in .9s var(--ease) both;animation-delay:calc(var(--i) * 90ms + 120ms)}
+@keyframes word-in{from{opacity:0;transform:translateY(.35em);filter:blur(12px)}}
+@keyframes show-anyway{to{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+  .js .hero h1:not(.is-split){opacity:0;animation:show-anyway 0s 2s forwards}
+}
 .hero-row{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:end;margin-top:40px}
 .hero .tagline{font-size:clamp(28px,3vw,42px);color:var(--lime);margin-bottom:14px}
 .hero .lead{color:var(--base)}
@@ -209,8 +218,15 @@ body.menu-open{overflow:hidden}
 .counter p{font-size:15px;margin-top:8px;opacity:.78}
 
 /* films carousel: the track drifts with a transform and can be dragged; the frame hides what is off to the sides */
-.carousel{overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.carousel{position:relative;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .carousel.is-dragging{cursor:grabbing}
+/* soft edges (carousel.js adds the layers): each layer blurs what is behind it, masked so it covers less of the edge
+   the stronger its blur; the ::after fades the outermost strip into the section's colour */
+.carousel-edge{position:absolute;top:0;bottom:0;z-index:1;width:min(14%,160px);pointer-events:none}
+.carousel-edge-left{left:0;--dir:to left}
+.carousel-edge-right{right:0;--dir:to right}
+.carousel-edge span{position:absolute;inset:0;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));-webkit-mask-image:linear-gradient(var(--dir),transparent var(--from),#000 var(--to));mask-image:linear-gradient(var(--dir),transparent var(--from),#000 var(--to))}
+.carousel-edge::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--dir),transparent 40%,var(--forest))}
 .carousel-track{display:flex;gap:20px;list-style:none;will-change:transform}
 .carousel-track img{-webkit-user-drag:none}
 .carousel-track > li{flex:0 0 calc((100% - 40px) / 3.25);min-width:0}
@@ -242,6 +258,7 @@ body.menu-open{overflow:hidden}
 .faq-list summary::-webkit-details-marker{display:none}
 .faq-list summary::after{content:"+";flex-shrink:0;width:42px;height:42px;border-radius:50%;background:var(--forest);color:var(--lime);display:grid;place-items:center;font-size:22px;font-weight:400;transition:transform .3s,background .3s}
 .faq-list details[open] summary::after{transform:rotate(45deg);background:var(--lime);color:var(--ink)}
+.faq-list details.is-closing summary::after{transform:none;background:var(--forest);color:var(--lime)} /* closing (motion.js): the × turns back to + at once */
 .faq-list details p{padding:0 60px 24px 0;opacity:.78}
 
 /* contact */
@@ -288,7 +305,7 @@ body.menu-open{overflow:hidden}
 .reveal-pending{opacity:0;transform:translateY(36px)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .circle svg,.hero-float img,.hf-bag::after{animation:none}
+  .circle svg,.hero-float img,.hf-bag::after,.hero h1 .word{animation:none}
   .hero-float img{transform:rotate(var(--tilt,-5deg))}
   [data-reveal],.btn,.bag-tab-face,.film img{transition:none}
   .reveal-pending{opacity:1;transform:none}

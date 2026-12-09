@@ -9,7 +9,25 @@
     const count = originals.length;
     if (count < 2) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const speed = 30; // drift, in pixels per second
+    const speed = 30, hoverSpeed = 8; // drift, in pixels per second; slower while the mouse is over the row
+    let drift = speed, hovering = false;
+
+    // Soft edges (like motion-primitives' Progressive Blur): at each side, four layers blur what is behind them by
+    // 1, 2, 4 and 8 pixels, each covering a little less of the edge, so cards blur more the closer they get to the
+    // edge and then fade into the background. Decorative only; the layers let the mouse through for dragging.
+    ['left', 'right'].forEach(side => {
+      const edge = document.createElement('div');
+      edge.className = `carousel-edge carousel-edge-${side}`;
+      edge.setAttribute('aria-hidden', 'true');
+      [1, 2, 4, 8].forEach((blur, i) => {
+        const layer = document.createElement('span');
+        layer.style.setProperty('--blur', `${blur}px`);
+        layer.style.setProperty('--from', `${i * 25}%`);
+        layer.style.setProperty('--to', `${(i + 1) * 25}%`);
+        edge.append(layer);
+      });
+      root.append(edge);
+    });
 
     // One copy of every card follows the originals. A full set is always wider than the frame, so the row
     // can wrap around by exactly one set at any moment without a visible jump. Copies are hidden from
@@ -37,14 +55,16 @@
     function tick(now) {
       const seconds = Math.min((now - last) / 1000, .1); // no leap after the tab was in the background
       last = now;
+      // Ease the drift toward its target speed, so slowing down for the mouse (and speeding up again) is gradual.
+      drift += ((hovering ? hoverSpeed : speed) - drift) * Math.min(1, seconds * 3);
       if (!dragging) {
-        if (Math.abs(velocity) > speed) {
+        if (Math.abs(velocity) > drift) {
           // Still carrying on from a throw: slow down smoothly until back at drifting speed.
           offset += velocity * seconds;
           velocity *= Math.pow(.04, seconds);
         } else {
           velocity = 0;
-          if (!reduce.matches) offset += speed * seconds;
+          if (!reduce.matches) offset += drift * seconds;
         }
       }
       render();
@@ -100,6 +120,9 @@
     root.addEventListener('pointerup', release);
     root.addEventListener('pointercancel', release);
     root.addEventListener('dragstart', event => event.preventDefault());
+    // Slow down while a mouse is over the row, so a card can be looked at (touch has no hover, so it's mouse only).
+    root.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') hovering = true; });
+    root.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse') hovering = false; });
 
     window.addEventListener('resize', render);
     render();
