@@ -6,7 +6,7 @@
 <title>Spout bag for multiple usages | REPACK Tangerang</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0E3B2E">
-<meta name="description" content="REPACK Packaging in Tangerang, Indonesia: spout bags for multiple usages, from liquids and powders to gels. Four bag styles with side or center nozzles, with or without a carry handle. MOQ 10,000 pcs.">
+<meta name="description" content="REPACK Packaging in Tangerang, Indonesia: spout bags for multiple usages, from liquids and powders to gels. Corner or center nozzles, with or without a carry handle, in the size you set. MOQ 10,000 pcs.">
 <link rel="canonical" href="https://spout.repackpouch.com/">
 <link rel="alternate" hreflang="en" href="https://spout.repackpouch.com/">
 <link rel="alternate" hreflang="id" href="https://spout.repackpouch.com/id/">
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="REPACK Packaging">
 <meta property="og:url" content="https://spout.repackpouch.com/">
 <meta property="og:title" content="Spout bag for multiple usages | REPACK Tangerang">
-<meta property="og:description" content="Four spout bag styles with side or center nozzles, with or without a carry handle. REPACK Packaging, Tangerang, Indonesia.">
+<meta property="og:description" content="Spout bags with corner or center nozzles, with or without a carry handle, in the size you set. REPACK Packaging, Tangerang, Indonesia.">
 <meta property="og:image" content="https://spout.repackpouch.com/assets/photos/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -123,7 +123,7 @@
         <p class="tagline serif">Made for what’s inside.</p>
         <p class="lead">High-quality spout bags for various purposes. Crafted using environmentally friendly materials, our spout bags are designed to provide durability and convenience for your packaging needs.</p>
         <div class="cta-row">
-          <a href="#products" class="btn btn-lime">See the four bags <span class="ic" aria-hidden="true">↓</span></a>
+          <a href="#products" class="btn btn-lime">Set up your bag <span class="ic" aria-hidden="true">↓</span></a>
           <a href="https://wa.me/628161677898" class="btn btn-ghost" target="_blank" rel="noopener">Message sales on WhatsApp <span aria-hidden="true">↗</span></a>
         </div>
         <p class="terms"><strong>MOQ 10,000 pcs.</strong> We print your design on white, clear, kraft or matte aluminium foil film.</p>
@@ -135,7 +135,7 @@
     </div>
     <figure class="hero-photo">
       <img src="/assets/photos/hero-range.webp" alt="A range of spout bags in white, kraft, clear and printed films, standing on a dark green surface" width="1672" height="941" fetchpriority="high">
-      <figcaption><span class="chip"><i></i>Side or center spout</span><span class="chip"><i></i>With or without a handle</span><span class="chip"><i></i>Your design, printed</span></figcaption>
+      <figcaption><span class="chip"><i></i>Corner or center spout</span><span class="chip"><i></i>With or without a handle</span><span class="chip"><i></i>Your design, printed</span></figcaption>
     </figure>
   </div>
 </section>
@@ -187,11 +187,10 @@
         <span class="eyebrow" data-reveal>Our products</span>
         <h2 class="display" id="products-title" data-reveal>Our spout<br>bags</h2>
       </div>
-      <p data-reveal>Browse our complete collection of premium spout bags. Pick a bag to see its photo, its listed sizes and a 3D view.</p>
+      <p data-reveal>Set the spout, size and nozzle colour of your spout bag, then try your own design on the front and back in 3D.</p>
     </div>
-    <noscript><p class="notice">Enable JavaScript for the 3D view. Photos and sizes for every bag are listed below.</p></noscript>
+    <noscript><p class="notice">Enable JavaScript for the 3D view and the design tool.</p></noscript>
 
-    <div class="bag-tabs" id="bag-options" role="radiogroup" aria-label="Choose a bag"></div>
 
     <div class="bag-detail">
       <div class="config-preview">
@@ -200,6 +199,7 @@
           <img class="pouch-fallback" src="/assets/pouch-natural.svg" alt="Illustrative spout bag. Shape is representative, not to scale." width="360" height="460">
         </div>
         <div class="design-sliders" id="art-sliders" hidden>
+          <p class="sliders-title" id="art-sliders-title">Front design</p>
           <label>Size<input type="range" id="art-size" min="10" max="160" value="60"></label>
           <label>Left to right<input type="range" id="art-x" min="0" max="100" value="50"></label>
           <label>Bottom to top<input type="range" id="art-y" min="0" max="100" value="50"></label>
@@ -230,65 +230,94 @@
       </div>
 
       <div class="bag-side">
-        <article class="bag" id="bag-side-small" data-bag="side-small" data-name="Spout Side Bag Small" data-length="100" data-width="160" data-thickness="155" data-nozzle="10" data-position="Side" data-handle="0">
-          <figure class="bag-photo"><img src="/assets/photos/bag-side-small.webp" alt="Spout Side Bag Small: a white stand-up bag with a white spout on its top corner" width="864" height="1152" loading="lazy"></figure>
-          <div class="bag-body">
-            <h3>Spout Side Bag Small</h3>
-            <p>Small spout bag perfect for liquids and gels with spout nozzle at the side.</p>
-            <dl class="spec-list"><dt>Length</dt><dd>100 mm</dd><dt>Width</dt><dd>160 mm</dd><dt>Film thickness</dt><dd>155 mic</dd><dt>Nozzle diameter</dt><dd>10 mm</dd><dt>Nozzle position</dt><dd>Side</dd><dt>Carry handle</dt><dd>No</dd></dl>
-            <div class="bag-actions"><a href="#quote" class="btn btn-ink btn-sm" data-ask="side-small">Ask about this bag <span class="ic" aria-hidden="true">→</span></a></div>
+        <!-- The bag the customer sets up. configurator.js reads these inputs and sends them to the 3D view. -->
+        <div class="bag bag-builder" id="bag-builder">
+          <h3>Your bag</h3>
+          <p>Set the spout, size and nozzle. The 3D view follows as you go.</p>
+          <div class="builder-row" role="radiogroup" aria-labelledby="position-label">
+            <span class="builder-label" id="position-label">Spout position</span>
+            <div class="choice-row">
+              <label class="choice"><input type="radio" name="position" value="corner" checked><span>Corner</span></label>
+              <label class="choice"><input type="radio" name="position" value="center"><span>Center</span></label>
+            </div>
           </div>
-        </article>
-        <article class="bag" id="bag-center-small" data-bag="center-small" data-name="Spout Center Bag Small" data-length="90" data-width="120" data-thickness="155" data-nozzle="25" data-position="Center" data-handle="0">
-          <figure class="bag-photo"><img src="/assets/photos/bag-center-small.webp" alt="Spout Center Bag Small: a white stand-up bag with a white spout in the middle of its top edge" width="864" height="1152" loading="lazy"></figure>
-          <div class="bag-body">
-            <h3>Spout Center Bag Small</h3>
-            <p>Small spout bag perfect for liquids and gels with spout nozzle at the center.</p>
-            <dl class="spec-list"><dt>Length</dt><dd>90 mm</dd><dt>Width</dt><dd>120 mm</dd><dt>Film thickness</dt><dd>155 mic</dd><dt>Nozzle diameter</dt><dd>25 mm</dd><dt>Nozzle position</dt><dd>Center</dd><dt>Carry handle</dt><dd>No</dd></dl>
-            <div class="bag-actions"><a href="#quote" class="btn btn-ink btn-sm" data-ask="center-small">Ask about this bag <span class="ic" aria-hidden="true">→</span></a></div>
+          <div class="builder-row">
+            <label class="builder-label" for="size-length">Length <small>top to bottom</small></label>
+            <div class="size-input">
+              <input type="range" data-size="length" min="100" max="350" step="1" value="230" aria-label="Length, in millimetres">
+              <span class="mm-box"><input type="number" id="size-length" name="length" data-size="length" min="100" max="350" step="1" value="230" inputmode="numeric"><span aria-hidden="true">mm</span></span>
+            </div>
           </div>
-        </article>
-        <article class="bag" id="bag-side-medium" data-bag="side-medium" data-name="Spout Side Bag Medium" data-length="140" data-width="230" data-thickness="155" data-nozzle="10" data-position="Side" data-handle="0">
-          <figure class="bag-photo"><img src="/assets/photos/bag-side-medium.webp" alt="Spout Side Bag Medium: a white stand-up bag with a white spout on its top corner" width="864" height="1152" loading="lazy"></figure>
-          <div class="bag-body">
-            <h3>Spout Side Bag Medium</h3>
-            <p>Medium spout bag perfect for liquids and gels with spout nozzle at the side.</p>
-            <dl class="spec-list"><dt>Length</dt><dd>140 mm</dd><dt>Width</dt><dd>230 mm</dd><dt>Film thickness</dt><dd>155 mic</dd><dt>Nozzle diameter</dt><dd>10 mm</dd><dt>Nozzle position</dt><dd>Side</dd><dt>Carry handle</dt><dd>No</dd></dl>
-            <div class="bag-actions"><a href="#quote" class="btn btn-ink btn-sm" data-ask="side-medium">Ask about this bag <span class="ic" aria-hidden="true">→</span></a></div>
+          <div class="builder-row">
+            <label class="builder-label" for="size-width">Width <small>across the bag</small></label>
+            <div class="size-input">
+              <input type="range" data-size="width" min="80" max="260" step="1" value="140" aria-label="Width, in millimetres">
+              <span class="mm-box"><input type="number" id="size-width" name="width" data-size="width" min="80" max="260" step="1" value="140" inputmode="numeric"><span aria-hidden="true">mm</span></span>
+            </div>
           </div>
-        </article>
-        <article class="bag" id="bag-side-medium-handle" data-bag="side-medium-handle" data-name="Spout Side Bag Medium with Handle" data-length="200" data-width="250" data-thickness="155" data-nozzle="22" data-position="Side" data-handle="1">
-          <figure class="bag-photo"><img src="/assets/photos/bag-side-medium-handle.webp" alt="Spout Side Bag Medium with Handle: a white stand-up bag with a corner spout and a die-cut carry handle" width="864" height="1152" loading="lazy"></figure>
-          <div class="bag-body">
-            <h3>Spout Side Bag Medium with Handle</h3>
-            <p>Medium spout bag perfect for liquids and gels with spout nozzle at the side and a handle.</p>
-            <dl class="spec-list"><dt>Length</dt><dd>200 mm</dd><dt>Width</dt><dd>250 mm</dd><dt>Film thickness</dt><dd>155 mic</dd><dt>Nozzle diameter</dt><dd>22 mm</dd><dt>Nozzle position</dt><dd>Side</dd><dt>Carry handle</dt><dd>Yes</dd></dl>
-            <div class="bag-actions"><a href="#quote" class="btn btn-ink btn-sm" data-ask="side-medium-handle">Ask about this bag <span class="ic" aria-hidden="true">→</span></a></div>
+          <div class="builder-row">
+            <label class="builder-label" for="size-nozzle">Nozzle diameter</label>
+            <div class="size-input">
+              <input type="range" data-size="nozzle" min="8" max="33" step="1" value="10" aria-label="Nozzle diameter, in millimetres">
+              <span class="mm-box"><input type="number" id="size-nozzle" name="nozzle" data-size="nozzle" min="8" max="33" step="1" value="10" inputmode="numeric"><span aria-hidden="true">mm</span></span>
+            </div>
           </div>
-        </article>
+          <div class="builder-row" role="radiogroup" aria-labelledby="cap-label">
+            <span class="builder-label" id="cap-label">Nozzle colour <output id="cap-name">White</output></span>
+            <div class="swatches">
+              <label class="swatch" style="--swatch:#f4f2ec" title="White"><input type="radio" name="cap" value="#f4f2ec" data-name="white" checked><span class="visually-hidden">White</span></label>
+              <label class="swatch" style="--swatch:#1f2321" title="Black"><input type="radio" name="cap" value="#1f2321" data-name="black"><span class="visually-hidden">Black</span></label>
+              <label class="swatch" style="--swatch:#c8302c" title="Red"><input type="radio" name="cap" value="#c8302c" data-name="red"><span class="visually-hidden">Red</span></label>
+              <label class="swatch" style="--swatch:#2457b3" title="Blue"><input type="radio" name="cap" value="#2457b3" data-name="blue"><span class="visually-hidden">Blue</span></label>
+              <label class="swatch" style="--swatch:#2e8a4b" title="Green"><input type="radio" name="cap" value="#2e8a4b" data-name="green"><span class="visually-hidden">Green</span></label>
+              <label class="swatch" style="--swatch:#f1c232" title="Yellow"><input type="radio" name="cap" value="#f1c232" data-name="yellow"><span class="visually-hidden">Yellow</span></label>
+              <label class="swatch swatch-any" title="Any colour"><input type="color" id="cap-any" value="#e46f2a"><span class="visually-hidden">Any colour</span></label>
+            </div>
+          </div>
+          <div class="builder-row" role="radiogroup" aria-labelledby="handle-label">
+            <span class="builder-label" id="handle-label">Carry handle</span>
+            <div class="choice-row">
+              <label class="choice"><input type="radio" name="handle" value="none" checked><span>Without</span></label>
+              <label class="choice"><input type="radio" name="handle" value="with"><span>With</span></label>
+            </div>
+          </div>
+          <dl class="spec-list" id="bag-specs"><dt>Length</dt><dd>230 mm</dd><dt>Width</dt><dd>140 mm</dd><dt>Film thickness</dt><dd>155 mic</dd><dt>Nozzle diameter</dt><dd>10 mm</dd><dt>Nozzle position</dt><dd>Corner</dd><dt>Nozzle colour</dt><dd>White</dd><dt>Carry handle</dt><dd>No</dd></dl>
+          <div class="bag-actions"><a href="#quote" class="btn btn-ink btn-sm" id="bag-ask">Ask about this bag <span class="ic" aria-hidden="true">→</span></a></div>
+        </div>
 
         <div class="design-card" id="design-card" hidden>
           <h3>Try your design on this bag</h3>
-          <p>Your design can cover the whole bag except the bottom. Choose a PNG or JPG to see it on the 3D view. The file stays on your device until you send it yourself.</p>
+          <p>Each side of the bag can carry its own design, which can cover the whole face except the bottom. Choose a PNG or JPG to see it on the 3D view. The file stays on your device until you send it yourself.</p>
+          <div class="face-switch" role="radiogroup" aria-label="Side to design">
+            <label class="face-tab"><input type="radio" name="face" value="front" checked><span><span class="face-thumb" id="thumb-front"></span>Front</span></label>
+            <label class="face-tab"><input type="radio" name="face" value="back"><span><span class="face-thumb" id="thumb-back"></span>Back</span></label>
+          </div>
+          <div class="builder-row" id="back-mode" role="radiogroup" aria-labelledby="back-mode-label" hidden>
+            <span class="builder-label" id="back-mode-label">On the back</span>
+            <div class="choice-row">
+              <label class="choice"><input type="radio" name="back-mode" value="blank"><span>Blank</span></label>
+              <label class="choice"><input type="radio" name="back-mode" value="same" checked><span>Same as front</span></label>
+              <label class="choice"><input type="radio" name="back-mode" value="own"><span>Its own design</span></label>
+            </div>
+          </div>
           <div class="design-row">
             <input class="visually-hidden" type="file" id="art-file" accept="image/png,image/jpeg,image/webp">
-            <label class="btn btn-ink btn-sm" for="art-file">Choose an image <span class="ic" aria-hidden="true">↑</span></label>
+            <label class="btn btn-ink btn-sm" for="art-file"><span id="art-pick-label">Choose an image for the front</span> <span class="ic" aria-hidden="true">↑</span></label>
             <button type="button" class="text-link" id="guide-download">Download artwork size guide <span aria-hidden="true">↓</span></button>
           </div>
           <div class="design-sent" id="art-actions" hidden>
-            <label class="design-check"><input type="checkbox" id="art-back" checked>Repeat on the back</label>
             <div class="design-row">
               <a class="btn btn-ink btn-sm" id="art-send" href="https://wa.me/628161677898" target="_blank" rel="noopener">Send to sales on WhatsApp <span class="ic" aria-hidden="true">↗</span></a>
-              <button type="button" class="text-link" id="art-remove">Remove image</button>
+              <button type="button" class="text-link" id="art-remove">Remove front image</button>
             </div>
-            <p class="design-note">This saves a picture of the bag with your design, then opens WhatsApp. Attach the picture to your message, and our sales team will go through minimum order and pricing with you.</p>
+            <p class="design-note">This saves a picture of the bag with your design, front and back side by side, then opens WhatsApp. Attach the picture to your message, and our sales team will go through minimum order and pricing with you.</p>
           </div>
           <p class="design-note" id="art-status" role="status"></p>
           <p class="design-note">Preview only, not a print proof. Colours on screen differ from print.</p>
         </div>
       </div>
     </div>
-    <p class="section-note">Specifications as listed by REPACK. The 3D view is illustrative and not to scale.</p>
+    <p class="section-note">The sizes shown are the ones you set. The 3D view is illustrative, and our sales team confirms the final specification before you order.</p>
   </div>
 </section>
 </form>
@@ -299,8 +328,8 @@
     <ul>
       <li class="counter" data-reveal><span class="n" data-count="10000">10,000</span><p>pcs minimum order</p></li>
       <li class="counter" data-reveal><span class="n" data-count="155">155</span><p>mic film on every bag</p></li>
-      <li class="counter" data-reveal><span class="n" data-count="2">2</span><p>spout positions: side or center</p></li>
-      <li class="counter" data-reveal><span class="n" data-count="4">4</span><p>bag styles</p></li>
+      <li class="counter" data-reveal><span class="n" data-count="2">2</span><p>spout positions: corner or center</p></li>
+      <li class="counter" data-reveal><span class="n" data-count="4">4</span><p>film choices</p></li>
     </ul>
   </div>
 </section>
@@ -336,7 +365,7 @@
     </ul>
     </div>
     <div class="films-cta">
-      <p>Want to see it before you order? Put your own artwork on any bag in the 3D view, then send the picture to our sales team on WhatsApp.</p>
+      <p>Want to see it before you order? Put your own artwork on the front and back of the bag in the 3D view, then send the picture to our sales team on WhatsApp.</p>
       <a class="btn btn-lime" href="#design-card">Try your design in 3D <span class="ic" aria-hidden="true">↑</span></a>
     </div>
   </div>
@@ -380,9 +409,9 @@
     </div>
     <div class="faq-list" data-reveal>
       <details><summary>What can I fill a spout bag with?</summary><p>Our spout bags can hold liquids, powders and semi-solids for a range of applications.</p></details>
-      <details><summary>Which sizes do you list?</summary><p>Four bags: Spout Side Bag Small (100 × 160 mm), Spout Center Bag Small (90 × 120 mm), Spout Side Bag Medium (140 × 230 mm) and Spout Side Bag Medium with Handle (200 × 250 mm), given as length × width. All use 155 mic film. The nozzle is 10 mm on the two side bags without a handle, 22 mm on the handle bag and 25 mm on the center bag.</p></details>
+      <details><summary>Which sizes can I choose?</summary><p>You set the length, width and nozzle diameter yourself in the 3D view above, with the spout at the corner or the center and with or without a carry handle. Every bag uses 155 mic film. Our sales team confirms which sizes and nozzles can be made before you order.</p></details>
       <details><summary>Are your spout bags eco friendly?</summary><p>They’re crafted using environmentally friendly materials, and they use less plastic than rigid containers like bottles.</p></details>
-      <details><summary>Can you print my design on the bag?</summary><p>Yes. Your design can cover the whole bag except the bottom, on white, clear, kraft or matte aluminium foil film. Try it on any bag in the 3D view above, then send the picture to our Sales team on WhatsApp.</p></details>
+      <details><summary>Can you print my design on the bag?</summary><p>Yes. Your design can cover the whole bag except the bottom, on white, clear, kraft or matte aluminium foil film. Try it in the 3D view above, with a different design on the front and back if you like, then send the picture to our Sales team on WhatsApp.</p></details>
       <details><summary>How do I ask about prices or place an order?</summary><p>The minimum order is 10,000 pcs. Send an enquiry with the form on this page, message our Sales team on WhatsApp, email rkkadm@gmail.com or call +62 816-1152-204. We’re available Monday to Saturday, 8:30 AM to 5:00 PM.</p></details>
       <details><summary>Where can I find you?</summary><p>REPACK Packaging, Komplek Pergudangan Surya Kadu Blok B.3, Jl. Telesonik No.10, Jatake, Curug, Tangerang Regency, Banten 15810. Use the directions link in the contact details to open the map.</p></details>
     </div>

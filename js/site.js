@@ -58,12 +58,9 @@
     chat.querySelector('.wa-menu').addEventListener('click', () => { chat.open = false; });
   }
 
-  // Switching language keeps the reader where they were, including the bag they had picked.
+  // Switching language keeps the reader at the same part of the page.
   document.querySelectorAll('.lang-switch a:not([aria-current])').forEach(link => link.addEventListener('click', () => {
-    const picked = document.querySelector('#config-form [name=bag]:checked');
-    const onBags = !location.hash || location.hash === '#products' || location.hash.startsWith('#bag-');
-    const hash = picked && onBags && window.scrollY > 0 ? `#bag-${picked.value}` : location.hash;
-    link.href = link.getAttribute('href').split('#')[0] + hash;
+    link.href = link.getAttribute('href').split('#')[0] + location.hash;
   }));
 
   const T = window.RepackText.enquiry;

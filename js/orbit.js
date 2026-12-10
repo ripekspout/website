@@ -46,12 +46,16 @@ async function createView(mount) {
   const pivot = new THREE.Group(); scene.add(pivot);
   let body, spout, handleGroup, baseHeight = .28, frameTall = .28, frameWide = .17, widthFit = 1.3, ready = false, pending = false, failed = false;
   const spoutHome = new THREE.Vector3();
-  let variant = 'side', wantedVariant = 'side'; // where the spout sits: on the top corner, or centred
+  let variant = 'corner', wantedVariant = 'corner'; // where the spout sits: on the top corner, or centred
   const shape = { bodyW: 1, bodyH: 1, straightSides: 0 };
-  // Real millimetres. The widest bag in the range is drawn at the model's own width, and the rest in proportion to it.
-  const bagSpec = { nozzle: 10, length: 110, width: 0, widest: 110 };
-  // REPACK's bags, spouts and caps are white in its product photos.
-  const SPOUT_COLOUR = 0xf4f2ec, CAP_COLOUR = 0xf4f2ec;
+  // Real millimetres, as the customer sets them. The largest bag the page allows (widest) is drawn at the model's own
+  // width, and every bag in proportion to it.
+  const bagSpec = { nozzle: 10, across: 140, tall: 230, widest: 260 }; // across = the bag's width, tall = its length
+  // REPACK's bags, spouts and caps are white in its product photos. The customer can colour the nozzle (cap and neck).
+  const SPOUT_COLOUR = 0xf4f2ec;
+  let nozzleColour = '#f4f2ec';
+  // The angle that shows a face straight on, a little turned so the bag still reads as 3D. The back is half a turn on.
+  const FACE_ANGLE = 18;
   const BASE_SHARE = .44; // the most of a bag's width the spout's welded base may take up
   let seat = null, fitment = null, fitted = '', spoutMaterials = null, unit = .0015, viewCentre = .14, floorY = 0, centreX = 0;
   let handleEnabled = false;
@@ -75,7 +79,8 @@ async function createView(mount) {
     alufoil: { colour: 0xc6c9cc, seal: 0xb7babe, opacity: 1, roughness: .5, metalness: .85 }
   };
   const STAGE = new THREE.Color(0xe4e0d3); // the viewer's own backdrop, used behind a saved picture
-  // `art` is the customer's own image and where it sits on the bag, as shares of the bag's width and height.
+  // `art` holds the customer's designs, one per face ({ front, back }, either may be null): the image and where it
+  // sits on that face, as shares of the face's width and height.
   let filmName = 'white', art = null, faces = [], sealMaterial = null, sheetAspect = 1.6;
   const currentColour = FILMS.white.colour;
   const bodyMaterials = [];
@@ -145,20 +150,54 @@ async function createView(mount) {
       if (ready) paintFilm();
     });
     document.addEventListener('pouch:art', event => {
-      art = event.detail.image ? { ...event.detail } : null;
+      const { front = null, back = null } = event.detail;
+      art = front || back ? { front, back } : null;
       if (ready) paintFilm();
     });
-    // Hands back a picture of the current view, drawn larger than the screen so it is worth sending.
+    document.addEventListener('pouch:cap', event => {
+      nozzleColour = event.detail.colour;
+      if (!spoutMaterials) return;
+      spoutMaterials.body.color.set(nozzleColour);
+      spoutMaterials.cap.color.set(nozzleColour);
+      requestDraw();
+    });
+    /* Hands back a picture, drawn larger than the screen so it is worth sending. With `sides` (['front', 'back']) each
+       face is drawn straight on, and the pictures are set side by side with their `labels` underneath. */
     document.addEventListener('pouch:snapshot', event => {
       if (!ready || failed) return;
+      const { sides = [], labels = [], done } = event.detail;
       const ratio = renderer.getPixelRatio();
+      const view = { angle, tilt, zoom, panX, panY };
       scene.background = STAGE;
       renderer.setPixelRatio(Math.max(ratio, 1400 / Math.max(mount.clientHeight, 1)));
-      draw();
-      event.detail.done(renderer.domElement.toDataURL('image/png'));
+      const shots = (sides.length ? sides : [null]).map(side => {
+        if (side) { angle = side === 'back' ? FACE_ANGLE + 180 : FACE_ANGLE; tilt = baseTilt; zoom = 1; panX = panY = 0; }
+        draw();
+        // Copied straight away, in the same task as the render, before the browser clears the drawing buffer.
+        const shot = document.createElement('canvas');
+        shot.width = renderer.domElement.width; shot.height = renderer.domElement.height;
+        shot.getContext('2d').drawImage(renderer.domElement, 0, 0);
+        return shot;
+      });
+      ({ angle, tilt, zoom, panX, panY } = view);
       scene.background = null;
       renderer.setPixelRatio(ratio);
       requestDraw();
+      if (shots.length === 1 && !labels.length) { done(shots[0].toDataURL('image/png')); return; }
+      const [first] = shots, band = labels.length ? Math.round(first.height * .09) : 0;
+      const sheet = document.createElement('canvas');
+      sheet.width = first.width * shots.length; sheet.height = first.height + band;
+      const context = sheet.getContext('2d');
+      context.fillStyle = '#' + STAGE.getHexString();
+      context.fillRect(0, 0, sheet.width, sheet.height);
+      context.fillStyle = '#0f1f18';
+      context.font = `600 ${Math.round(band * .42)}px Outfit, system-ui, sans-serif`;
+      context.textAlign = 'center'; context.textBaseline = 'middle';
+      shots.forEach((shot, i) => {
+        context.drawImage(shot, i * first.width, 0);
+        if (labels[i]) context.fillText(labels[i], i * first.width + first.width / 2, first.height + band * .45);
+      });
+      done(sheet.toDataURL('image/png'));
     });
   }
   /* Paints each face of the bag. A plain film is only a colour. Kraft, or a face carrying the customer's
@@ -177,10 +216,10 @@ async function createView(mount) {
     // Through clear film the spout's welded base shows as what it is: solid plastic.
     if (clear && spoutMaterials) { dress(spoutMaterials.film, SPOUT_COLOUR, 1); spoutMaterials.film.transparent = false; }
     if (sealMaterial) dress(sealMaterial, look.seal, clear ? look.opacity + .3 : 1);
-    const aspect = bagSpec.width ? bagSpec.width / bagSpec.length : sheetAspect;
+    const aspect = bagSpec.tall ? bagSpec.tall / bagSpec.across : sheetAspect;
     faces.forEach(face => {
-      const printed = art && (face.front || art.back);
-      if (!printed && filmName !== 'kraft') {
+      const design = art && (face.front ? art.front : art.back);
+      if (!design && filmName !== 'kraft') {
         face.material.map = null;
         dress(face.material, look.colour, look.opacity);
         return;
@@ -192,9 +231,9 @@ async function createView(mount) {
       context.fillRect(0, 0, canvas.width, canvas.height);
       context.globalAlpha = 1;
       if (filmName === 'kraft') paperFibres(context, canvas);
-      if (printed) {
-        const wide = canvas.width * art.size, tall = wide * art.image.naturalHeight / art.image.naturalWidth;
-        context.drawImage(art.image, canvas.width * art.x - wide / 2, canvas.height * (1 - art.y) - tall / 2, wide, tall);
+      if (design) {
+        const wide = canvas.width * design.size, tall = wide * design.image.naturalHeight / design.image.naturalWidth;
+        context.drawImage(design.image, canvas.width * design.x - wide / 2, canvas.height * (1 - design.y) - tall / 2, wide, tall);
       }
       face.texture.needsUpdate = true;
       face.material.map = face.texture;
@@ -218,7 +257,7 @@ async function createView(mount) {
     shape.straightSides = event.detail.straightSides ? 1 : 0;
     for (const key of Object.keys(bagSpec)) if (event.detail[key] > 0) bagSpec[key] = Number(event.detail[key]);
     handleEnabled = event.detail.handle === 'opposite';
-    wantedVariant = event.detail.spout === 'center' ? 'center' : 'side';
+    wantedVariant = event.detail.spout === 'center' ? 'center' : 'corner';
     if (ready) {
       if (wantedVariant !== variant) { if (!assemble(wantedVariant)) return; }
       else { sizeBag(); if (fitted !== fitKey()) fitSpout(); }
@@ -231,18 +270,18 @@ async function createView(mount) {
   });
   function sizeBag() {
     unit = (bodyBox.max.x - bodyBox.min.x) / bagSpec.widest; // model units per real millimetre
-    shape.bodyW = bagSpec.length / bagSpec.widest;
-    shape.bodyH = bagSpec.width ? bagSpec.width * unit / (bodyBox.max.y - bodyBox.min.y) : 1;
+    shape.bodyW = bagSpec.across / bagSpec.widest;
+    shape.bodyH = bagSpec.tall ? bagSpec.tall * unit / (bodyBox.max.y - bodyBox.min.y) : 1;
   }
-  /* Frames the bag. A small bag is drawn smaller than a large one, but by less than its true share,
-     so the difference in size shows without the smallest bag becoming hard to see. */
+  /* Frames the bag. A small bag is drawn smaller than a large one, but by much less than its true share, so the
+     difference in size shows without the smallest bag (80 × 100 mm, where the spout is a large part) getting lost. */
   function frameView() {
     const naturalHeight = bodyBox.max.y - bodyBox.min.y;
     const bottom = bodyBox.min.y * shape.bodyH;
     const top = Math.max(bodyBox.max.y * shape.bodyH, spout.position.y + seatOut.y * fitment.height);
     const tall = top - bottom, wide = (bodyBox.max.x - bodyBox.min.x) * shape.bodyW;
     const share = Math.max(tall, shape.bodyW * naturalHeight) / naturalHeight; // this bag against the largest
-    const slack = interactive && share < 1 ? share ** (-2 / 3) : 1;
+    const slack = interactive && share < 1 ? share ** (-1 / 3) : 1;
     frameTall = tall * slack; frameWide = wide * slack;
     widthFit = .82 * naturalHeight / (bodyBox.max.x - bodyBox.min.x);
     baseHeight = Math.max(frameTall, frameWide * widthFit / .82);
@@ -265,7 +304,7 @@ async function createView(mount) {
   let gltf;
   try { gltf = await model; } catch { renderer.dispose(); environment.dispose(); fail(); return; }
   if (failed) return;
-  /* The model's film has a chamfered top corner for a side spout. A "center" bag is built from the same file
+  /* The model's film has a chamfered top corner for a corner spout. A "center" bag is built from the same file
      by mirroring the square corner onto it. The spout and the base are generated here, not loaded. */
   let bodyParts = [];
   const bodyBox = new THREE.Box3(); // the body at its natural size, before any bag's proportions are applied
@@ -351,8 +390,8 @@ async function createView(mount) {
     const plasticLook = { roughness: .46, envMapIntensity: .5, vertexColors: true, side: THREE.DoubleSide };
     spoutMaterials = {
       film,
-      body: new THREE.MeshStandardMaterial({ color: SPOUT_COLOUR, ...plasticLook }),
-      cap: new THREE.MeshStandardMaterial({ color: CAP_COLOUR, ...plasticLook })
+      body: new THREE.MeshStandardMaterial({ color: nozzleColour, ...plasticLook }),
+      cap: new THREE.MeshStandardMaterial({ color: nozzleColour, ...plasticLook })
     };
     spout = new THREE.Group(); pivot.add(spout);
     if (interactive) {
@@ -366,7 +405,7 @@ async function createView(mount) {
     return true;
   }
 
-  const fitKey = () => `${bagSpec.nozzle}|${bagSpec.length}|${bagSpec.width}|${bagSpec.widest}`;
+  const fitKey = () => `${bagSpec.nozzle}|${bagSpec.across}|${bagSpec.tall}|${bagSpec.widest}`;
   // Builds the spout for the current nozzle and bag size. A different bag gets a different spout, not a scaled one.
   function fitSpout() {
     cancelAnimationFrame(openFrame); openFrame = 0;
@@ -374,7 +413,7 @@ async function createView(mount) {
     // The chamfer shortens with the bag, and not by the same amount across as up.
     const edge = new THREE.Vector3().subVectors(seat.b, seat.a).normalize();
     const room = seat.room * Math.hypot(edge.x * shape.bodyW, edge.y * shape.bodyH);
-    fitment = createSpout({ bore: bagSpec.nozzle, unit, room, widest: bagSpec.length * BASE_SHARE / 2, materials: spoutMaterials });
+    fitment = createSpout({ bore: bagSpec.nozzle, unit, room, widest: bagSpec.across * BASE_SHARE / 2, materials: spoutMaterials });
     spout.add(fitment.group);
     fitted = fitKey();
     cap = fitment.cap; openMix = 0; openGoal = 0;
@@ -530,8 +569,30 @@ async function createView(mount) {
   // A press only counts as a click on the spout if it never turned into a drag or a pinch.
   const gesture = { x: 0, y: 0, moved: false, multi: false, time: 0 };
 
+  /* Turns the bag to show one face straight on, the shorter way round, and resets zoom and pan. */
+  let turnFrame = 0;
+  function stopTurn() { cancelAnimationFrame(turnFrame); turnFrame = 0; }
+  document.addEventListener('pouch:face', event => {
+    stopTurn();
+    const target = event.detail.face === 'back' ? FACE_ANGLE + 180 : FACE_ANGLE;
+    const goal = angle + ((((target - angle) % 360) + 540) % 360 - 180);
+    const fromAngle = angle, fromTilt = tilt, started = performance.now(), TURN_MS = 750;
+    panX = panY = 0;
+    setZoomGoal(1);
+    if (reduceMotion.matches) { angle = goal; tilt = baseTilt; requestDraw(); return; }
+    const step = now => {
+      const t = Math.min(1, (now - started) / TURN_MS), eased = 1 - (1 - t) ** 3;
+      angle = fromAngle + (goal - fromAngle) * eased;
+      tilt = fromTilt + (baseTilt - fromTilt) * eased;
+      requestDraw();
+      turnFrame = t < 1 ? requestAnimationFrame(step) : 0;
+    };
+    turnFrame = requestAnimationFrame(step);
+  });
+
   mount.addEventListener('pointerdown', event => {
     if (event.button !== 0) return;
+    stopTurn();
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     mount.classList.add('is-dragging');
     try { mount.setPointerCapture(event.pointerId); } catch { /* not an active pointer */ }
@@ -593,6 +654,7 @@ async function createView(mount) {
     setZoomGoal(zoomGoal * Math.exp(-event.deltaY * (event.deltaMode === 1 ? 16 : 1) * .0022));
   }, { passive: false });
   controls.addEventListener('click', event => {
+    if (event.target.closest('button')) stopTurn();
     const rotate = event.target.closest('[data-rotate]');
     const view = event.target.closest('[data-view]');
     const step = event.target.closest('[data-zoom]');
