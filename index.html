@@ -180,8 +180,8 @@
 
 <!-- 02b THE SWITCH: why move from rigid bottles to spout pouches. Two chapters: less plastic (the figure is
      "up to 60%", kept below the 72% in the cited study so it holds for less favourable comparisons) and more room
-     to print. The bars grow and the number counts up when the cards come into view; both are already final in the
-     HTML, so nothing is lost without JavaScript or with reduced motion. -->
+     to print. Each card is a short teaser that opens into a panel with the full chapter (morph.js); the bars grow and
+     the number counts up as the panel opens. Without JavaScript the panel text shows inside the card. -->
 <section class="story sage" id="switch" aria-labelledby="switch-title">
   <div class="wrap">
     <div class="head">
@@ -192,7 +192,7 @@
       <p data-reveal>Why brands are moving from rigid bottles to spout pouches, in two numbers that matter: what goes into the pack, and what it says on the shelf.</p>
     </div>
     <div class="story-grid">
-      <article class="story-card" data-reveal>
+      <article class="story-card story-teaser" data-reveal>
         <figure class="story-figure">
             <svg class="story-art" viewBox="0 0 330 220" role="img" aria-label="A rigid bottle with thick walls next to a spout pouch made of thin film">
               <path class="bottle-wall" d="M75 52v8c0 10-30 14-30 32v96q0 10 10 10h60q10 0 10-10V92c0-18-30-22-30-32v-8z"/><rect class="bottle-cap" x="71" y="30" width="28" height="22" rx="4"/>
@@ -201,15 +201,30 @@
         </figure>
         <span class="story-step" aria-hidden="true">01</span>
         <h3 class="display">Up to <span data-count="60">60</span>% less plastic</h3>
-        <p>A rigid bottle needs thick walls to keep its shape, even when it’s empty. A spout pouch gets its strength from thin layers of film laminated together, so it holds the same amount of product with far less material: up to 60% less plastic by weight than a rigid plastic bottle.</p>
-        <p>The savings carry on after it’s made. Empty pouches are delivered flat, so more of them fit in every carton and every truck, and they take up a fraction of the warehouse space until you fill them.</p>
-        <div class="story-bars" role="group" aria-label="Plastic used, by weight">
-          <div class="story-bar"><span>Rigid plastic bottle</span><b style="--share:1"><i></i></b><em>100%</em></div>
-          <div class="story-bar is-pouch"><span>Spout pouch</span><b style="--share:.4"><i></i></b><em>as little as 40%</em></div>
-        </div>
-        <p class="story-source">Source: a life-cycle study by PTIS for Glenroy found spouted pouches use up to 72% less plastic by weight than rigid PET bottles. Savings vary with bag size and the container replaced.</p>
+        <p class="story-lead">Thin film does the job of thick bottle walls.</p>
+        <button type="button" class="btn btn-ink btn-sm story-more" aria-haspopup="dialog" aria-expanded="false" aria-controls="story-plastic">Read more <span class="ic" aria-hidden="true">+</span></button>
+        <dialog class="story-dialog" id="story-plastic" aria-labelledby="story-plastic-title">
+          <article class="story-card story-panel">
+            <button type="button" class="story-close" aria-label="Close"><span aria-hidden="true">✕</span></button>
+            <figure class="story-figure">
+                <svg class="story-art" viewBox="0 0 330 220" role="img" aria-label="A rigid bottle with thick walls next to a spout pouch made of thin film">
+                  <path class="bottle-wall" d="M75 52v8c0 10-30 14-30 32v96q0 10 10 10h60q10 0 10-10V92c0-18-30-22-30-32v-8z"/><rect class="bottle-cap" x="71" y="30" width="28" height="22" rx="4"/>
+                  <path class="pouch-film" d="M184 50h68l30 30v106q0 12-12 12h-74q-12 0-12-12z"/><g class="pouch-spout"><g transform="rotate(45 267 65)"><rect x="259" y="48" width="16" height="18" rx="2"/><rect x="255.5" y="30" width="23" height="19" rx="4"/></g></g>
+                </svg>
+            </figure>
+            <span class="story-step" aria-hidden="true">01</span>
+            <h3 class="display" id="story-plastic-title">Up to <span data-count="60">60</span>% less plastic</h3>
+            <p>A rigid bottle needs thick walls to keep its shape, even when it’s empty. A spout pouch gets its strength from thin layers of film laminated together, so it holds the same amount of product with far less material: up to 60% less plastic by weight than a rigid plastic bottle.</p>
+            <p>The savings carry on after it’s made. Empty pouches are delivered flat, so more of them fit in every carton and every truck, and they take up a fraction of the warehouse space until you fill them.</p>
+            <div class="story-bars" role="group" aria-label="Plastic used, by weight">
+              <div class="story-bar"><span>Rigid plastic bottle</span><b style="--share:1"><i></i></b><em>100%</em></div>
+              <div class="story-bar is-pouch"><span>Spout pouch</span><b style="--share:.4"><i></i></b><em>as little as 40%</em></div>
+            </div>
+            <p class="story-source">Source: a life-cycle study by PTIS for Glenroy found spouted pouches use up to 72% less plastic by weight than rigid PET bottles. Savings vary with bag size and the container replaced.</p>
+          </article>
+        </dialog>
       </article>
-      <article class="story-card" data-reveal>
+      <article class="story-card story-teaser" data-reveal>
         <figure class="story-figure">
             <svg class="story-art" viewBox="0 0 330 220" role="img" aria-label="The printable area of each pack, shaded: a label band on the bottle, and the whole face of the pouch except the bottom gusset">
               <path class="shape-fill" d="M75 52v8c0 10-30 14-30 32v96q0 10 10 10h60q10 0 10-10V92c0-18-30-22-30-32v-8z"/><rect class="print-area" x="45" y="112" width="80" height="54"/>
@@ -220,10 +235,27 @@
         </figure>
         <span class="story-step" aria-hidden="true">02</span>
         <h3 class="display">More room to stand out</h3>
-        <p>On a bottle, your design has to fit on a label wrapped around a curve, and part of it always turns away from the shopper. A spout pouch is flat on both sides, and we can print almost all of it: the whole front and the whole back, everything except the bottom gusset.</p>
-        <p>That gives you a full face for a bold brand that catches the eye on the shelf, and a second full face for ingredients, instructions and your story, instead of squeezing everything onto one small label.</p>
-        <p class="story-legend"><i aria-hidden="true"></i><strong>Printable area</strong> Bottle: one label. Pouch: the whole front and back.</p>
-        <a href="#design-card" class="btn btn-ink btn-sm">Try your design on a bag <span class="ic" aria-hidden="true">↓</span></a>
+        <p class="story-lead">Print the whole front and back, not just one label.</p>
+        <button type="button" class="btn btn-ink btn-sm story-more" aria-haspopup="dialog" aria-expanded="false" aria-controls="story-print">Read more <span class="ic" aria-hidden="true">+</span></button>
+        <dialog class="story-dialog" id="story-print" aria-labelledby="story-print-title">
+          <article class="story-card story-panel">
+            <button type="button" class="story-close" aria-label="Close"><span aria-hidden="true">✕</span></button>
+            <figure class="story-figure">
+                <svg class="story-art" viewBox="0 0 330 220" role="img" aria-label="The printable area of each pack, shaded: a label band on the bottle, and the whole face of the pouch except the bottom gusset">
+                  <path class="shape-fill" d="M75 52v8c0 10-30 14-30 32v96q0 10 10 10h60q10 0 10-10V92c0-18-30-22-30-32v-8z"/><rect class="print-area" x="45" y="112" width="80" height="54"/>
+                  <path class="shape-line" d="M75 52v8c0 10-30 14-30 32v96q0 10 10 10h60q10 0 10-10V92c0-18-30-22-30-32v-8z"/><rect class="bottle-cap" x="71" y="30" width="28" height="22" rx="4"/>
+                  <path class="shape-fill" d="M184 50h68l30 30v106q0 12-12 12h-74q-12 0-12-12z"/><path class="print-area" d="M184 50h68l30 30v98q-49-12-98 0z"/>
+                  <path class="shape-line" d="M184 50h68l30 30v106q0 12-12 12h-74q-12 0-12-12z"/><path class="gusset-line" d="M184 178q49-12 98 0"/><g class="pouch-spout"><g transform="rotate(45 267 65)"><rect x="259" y="48" width="16" height="18" rx="2"/><rect x="255.5" y="30" width="23" height="19" rx="4"/></g></g>
+                </svg>
+            </figure>
+            <span class="story-step" aria-hidden="true">02</span>
+            <h3 class="display" id="story-print-title">More room to stand out</h3>
+            <p>On a bottle, your design has to fit on a label wrapped around a curve, and part of it always turns away from the shopper. A spout pouch is flat on both sides, and we can print almost all of it: the whole front and the whole back, everything except the bottom gusset.</p>
+            <p>That gives you a full face for a bold brand that catches the eye on the shelf, and a second full face for ingredients, instructions and your story, instead of squeezing everything onto one small label.</p>
+            <p class="story-legend"><i aria-hidden="true"></i><strong>Printable area</strong> Bottle: one label. Pouch: the whole front and back.</p>
+            <a href="#design-card" class="btn btn-ink btn-sm">Try your design on a bag <span class="ic" aria-hidden="true">↓</span></a>
+          </article>
+        </dialog>
       </article>
     </div>
   </div>
@@ -292,25 +324,37 @@
               <label class="choice"><input type="radio" name="position" value="center"><span>Center</span></label>
             </div>
           </div>
-          <div class="builder-row">
-            <label class="builder-label" for="size-length">Length <small>top to bottom</small></label>
-            <div class="size-input">
-              <input type="range" data-size="length" min="100" max="350" step="1" value="230" aria-label="Length, in millimetres">
-              <span class="mm-box"><input type="number" id="size-length" name="length" data-size="length" min="100" max="350" step="1" value="230" inputmode="numeric"><span aria-hidden="true">mm</span></span>
-            </div>
-          </div>
-          <div class="builder-row">
-            <label class="builder-label" for="size-width">Width <small>across the bag</small></label>
-            <div class="size-input">
-              <input type="range" data-size="width" min="80" max="260" step="1" value="140" aria-label="Width, in millimetres">
-              <span class="mm-box"><input type="number" id="size-width" name="width" data-size="width" min="80" max="260" step="1" value="140" inputmode="numeric"><span aria-hidden="true">mm</span></span>
-            </div>
-          </div>
-          <div class="builder-row">
-            <label class="builder-label" for="size-nozzle">Nozzle diameter</label>
-            <div class="size-input">
-              <input type="range" data-size="nozzle" min="8" max="33" step="1" value="10" aria-label="Nozzle diameter, in millimetres">
-              <span class="mm-box"><input type="number" id="size-nozzle" name="nozzle" data-size="nozzle" min="8" max="33" step="1" value="10" inputmode="numeric"><span aria-hidden="true">mm</span></span>
+          <div class="builder-row size-pop" id="size-pop">
+            <span class="builder-label" id="size-label">Size</span>
+            <div class="size-anchor">
+              <button type="button" class="size-trigger" id="size-trigger" aria-expanded="false" aria-controls="size-panel" aria-labelledby="size-label size-summary" hidden>
+                <span class="size-summary" id="size-summary">140 × 230 mm · 10 mm nozzle</span><span class="size-edit" aria-hidden="true">✎</span>
+              </button>
+              <div class="size-panel" id="size-panel" role="group" aria-labelledby="size-label">
+                <p class="size-panel-head"><span class="size-summary" id="size-panel-summary">140 × 230 mm · 10 mm nozzle</span></p>
+                <div class="builder-row">
+                  <label class="builder-label" for="size-length">Length <small>top to bottom</small></label>
+                  <div class="size-input">
+                    <input type="range" data-size="length" min="100" max="350" step="1" value="230" aria-label="Length, in millimetres">
+                    <span class="mm-box"><input type="number" id="size-length" name="length" data-size="length" min="100" max="350" step="1" value="230" inputmode="numeric"><span aria-hidden="true">mm</span></span>
+                  </div>
+                </div>
+                <div class="builder-row">
+                  <label class="builder-label" for="size-width">Width <small>across the bag</small></label>
+                  <div class="size-input">
+                    <input type="range" data-size="width" min="80" max="260" step="1" value="140" aria-label="Width, in millimetres">
+                    <span class="mm-box"><input type="number" id="size-width" name="width" data-size="width" min="80" max="260" step="1" value="140" inputmode="numeric"><span aria-hidden="true">mm</span></span>
+                  </div>
+                </div>
+                <div class="builder-row">
+                  <label class="builder-label" for="size-nozzle">Nozzle diameter</label>
+                  <div class="size-input">
+                    <input type="range" data-size="nozzle" min="8" max="33" step="1" value="10" aria-label="Nozzle diameter, in millimetres">
+                    <span class="mm-box"><input type="number" id="size-nozzle" name="nozzle" data-size="nozzle" min="8" max="33" step="1" value="10" inputmode="numeric"><span aria-hidden="true">mm</span></span>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-ink btn-sm size-done" id="size-done">Done</button>
+              </div>
             </div>
           </div>
           <div class="builder-row" role="radiogroup" aria-labelledby="cap-label">
@@ -545,6 +589,7 @@
 <script type="importmap">{"imports":{"three":"/js/vendor/three.module.min.js","three/addons/":"/js/vendor/"}}</script>
 <script src="/js/strings.js"></script>
 <script type="module" src="/js/orbit.js"></script>
+<script src="/js/morph.js"></script>
 <script src="/js/configurator.js"></script>
 <script src="/js/motion.js"></script>
 <script src="/js/site.js"></script>

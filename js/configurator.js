@@ -12,6 +12,7 @@
   const anyColour = document.getElementById('cap-any');
   const anySwatch = anyColour.closest('.swatch');
   const swatches = [...builder.querySelectorAll('.swatch')];
+  const sizeTexts = [...builder.querySelectorAll('.size-summary')]; // on the size button and at the top of its panel
   // Length is top to bottom and width is across the bag. The 3D view draws every bag against the widest one the
   // width slider allows, so a smaller bag looks smaller.
   const WIDEST = Number(builder.querySelector('input[type=range][data-size=width]').max);
@@ -67,6 +68,7 @@
   }
   function update({ spec = true, cap = true } = {}) {
     const bag = current();
+    sizeTexts.forEach(text => { text.textContent = T.sizeSummary(bag); });
     capName.textContent = bag.colourName;
     anySwatch.style.setProperty('--swatch', anyColour.value);
     swatches.forEach(label => {
@@ -121,6 +123,55 @@
       update({ cap: false });
     }
   });
+
+  /* The size popover (like motion-primitives' Morphing Popover): the three size rows sit in a panel behind one
+     button that shows the sizes. The button grows into the panel and the panel shrinks back into it (morph.js). The
+     panel opens inside this card, over the rows below it, so the 3D view stays in sight and follows every slider.
+     Done, Escape, the button again, a click outside or moving focus out of it closes the panel. Without JavaScript
+     the button stays hidden and the rows are shown as plain rows. */
+  const sizePop = document.getElementById('size-pop');
+  const sizeTrigger = document.getElementById('size-trigger');
+  const sizePanel = document.getElementById('size-panel');
+  if (sizePop && sizeTrigger && sizePanel) {
+    const [buttonText, panelText] = sizeTexts;
+    const closed = [[sizeTrigger, 'size-box'], [buttonText, 'size-text']];
+    const opened = [[sizePanel, 'size-box'], [panelText, 'size-text']];
+    let busy = false;
+    sizeTrigger.hidden = false;
+    sizePanel.hidden = true;
+    const openSizes = () => {
+      if (!sizePanel.hidden || busy) return;
+      busy = true;
+      window.RepackMorph.swap({ from: closed, to: opened, change: () => {
+        sizePanel.hidden = false;
+        sizeTrigger.setAttribute('aria-expanded', 'true');
+        sizePanel.querySelector('input[type=range]').focus({ preventScroll: true });
+      } }).then(() => { busy = false; });
+    };
+    // giveFocusBack: put keyboard focus on the button again (not after a click somewhere else on the page)
+    const closeSizes = giveFocusBack => {
+      if (sizePanel.hidden || busy) return;
+      busy = true;
+      // A half-typed number box is settled first, the same as when it loses focus.
+      ['length', 'width', 'nozzle'].forEach(key => { const { range, box } = sizeInputs(key); box.value = range.value = settle(box, range); });
+      update({ cap: false });
+      window.RepackMorph.swap({ from: opened, to: closed, change: () => {
+        sizePanel.hidden = true;
+        sizeTrigger.setAttribute('aria-expanded', 'false');
+        if (giveFocusBack) sizeTrigger.focus({ preventScroll: true });
+      } }).then(() => { busy = false; });
+    };
+    sizeTrigger.addEventListener('click', () => (sizePanel.hidden ? openSizes() : closeSizes(true)));
+    document.getElementById('size-done').addEventListener('click', () => closeSizes(true));
+    sizePop.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !sizePanel.hidden) { event.preventDefault(); closeSizes(true); }
+    });
+    document.addEventListener('pointerdown', event => { if (!sizePop.contains(event.target)) closeSizes(false); });
+    sizePop.addEventListener('focusout', event => {
+      if (event.relatedTarget && !sizePop.contains(event.relatedTarget)) closeSizes(false);
+    });
+  }
+
   form.addEventListener('submit', event => event.preventDefault());
   form.addEventListener('change', event => {
     const input = event.target;

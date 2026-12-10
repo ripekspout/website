@@ -28,8 +28,9 @@
   onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
 
   // Counters count up once when they come into view. The final number is in the HTML, so nothing is lost without JS.
-  const counters = document.querySelectorAll('[data-count]');
-  if (counters.length && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  // A number inside a story panel counts up each time its panel opens instead: morph.js calls RepackCount for it.
+  const counters = document.querySelectorAll('[data-count]:not(.story-dialog [data-count])');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const format = new Intl.NumberFormat(document.documentElement.lang);
     const run = element => {
       const end = Number(element.dataset.count), start = performance.now(), duration = 1400;
@@ -40,6 +41,7 @@
       };
       requestAnimationFrame(step);
     };
+    window.RepackCount = run;
     const watcher = new IntersectionObserver(entries => entries.forEach(entry => {
       if (!entry.isIntersecting) return;
       run(entry.target); watcher.unobserve(entry.target);

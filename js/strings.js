@@ -13,6 +13,7 @@
       specs: { length: 'Length', width: 'Width', thickness: 'Film thickness', nozzle: 'Nozzle diameter', position: 'Nozzle position', colour: 'Nozzle colour', handle: 'Carry handle' },
       yes: 'Yes', no: 'No',
       // A short name for the bag the customer set up, and the full description sent to sales.
+      sizeSummary: bag => `${bag.width} × ${bag.length} mm · ${bag.nozzle} mm nozzle`, // on the size button
       bagTitle: bag => `${bag.positionName} spout bag, ${bag.width} × ${bag.length} mm (width × length)`,
       bagSummary: bag => `${bag.positionName} spout, ${bag.width} × ${bag.length} mm (width × length), ${bag.nozzle} mm nozzle in ${bag.colourName.toLowerCase()}, ${bag.handle ? 'with' : 'no'} carry handle`,
       quoteOption: summary => `The bag I set up: ${summary}`,
@@ -64,6 +65,7 @@
       customColour: hex => `Khusus (${hex})`,
       specs: { length: 'Panjang', width: 'Lebar', thickness: 'Ketebalan film', nozzle: 'Diameter nozzle', position: 'Posisi nozzle', colour: 'Warna nozzle', handle: 'Pegangan' },
       yes: 'Ya', no: 'Tidak',
+      sizeSummary: bag => `${bag.width} × ${bag.length} mm · nozzle ${bag.nozzle} mm`,
       bagTitle: bag => `Spout pouch dengan spout di ${bag.positionName.toLowerCase()}, ${bag.width} × ${bag.length} mm (lebar × panjang)`,
       bagSummary: bag => `spout di ${bag.positionName.toLowerCase()}, ${bag.width} × ${bag.length} mm (lebar × panjang), nozzle ${bag.nozzle} mm warna ${bag.colourName.toLowerCase()}, ${bag.handle ? 'dengan' : 'tanpa'} pegangan`,
       quoteOption: summary => `Kemasan yang saya atur: ${summary}`,

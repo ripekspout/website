@@ -60,7 +60,7 @@ h3{font-size:22px;font-weight:600;line-height:1.25}
 .lang-switch a{text-decoration:none;padding:6px 11px;border-radius:30px}
 .lang-switch a[aria-current]{background:var(--base);color:var(--ink)}
 .menu-btn{width:52px;height:52px;border-radius:50%;border:0;background:var(--lime);cursor:pointer;display:none;place-items:center;flex-shrink:0}
-.menu-btn span{display:block;width:20px;height:2px;background:var(--ink);position:relative;box-shadow:0 6px 0 var(--ink);transition:transform .3s,box-shadow .3s;margin-top:-6px}
+.menu-btn span{display:block;width:20px;height:2px;background:var(--ink);position:relative;box-shadow:0 6px 0 var(--ink);transition:transform .3s,box-shadow .3s;margin-top:-12px}
 .menu-btn span::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(12px);transition:transform .3s}
 .menu-btn[aria-expanded="true"] span{box-shadow:none;transform:translateY(6px) rotate(45deg)}
 .menu-btn[aria-expanded="true"] span::before{transform:rotate(-90deg)}
@@ -162,7 +162,9 @@ body.menu-open{overflow:hidden}
 .story-card h3.display{font-size:clamp(34px,3.6vw,52px);line-height:1}
 .story-card .btn{align-self:flex-start;margin-top:auto}
 .story-figure{margin-bottom:8px;padding:clamp(16px,2.4vw,28px);border-radius:22px;background:var(--base)}
-.story-art{display:block;width:100%;height:auto;max-height:260px}
+/* a set height (the drawing sits in the middle of it), so the drawing is the same size in the card and in the panel
+   and only travels when the card opens, instead of stretching */
+.story-art{display:block;width:100%;height:clamp(170px,19vw,260px)}
 .story-art .bottle-wall{fill:#fff;stroke:var(--ink);stroke-width:8;stroke-linejoin:round}
 .story-art .pouch-film{fill:#fff;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
 .story-art .bottle-cap,.story-art .pouch-spout{fill:var(--ink)}
@@ -184,6 +186,38 @@ body.menu-open{overflow:hidden}
 .story-card > .story-source{font-size:13px;color:var(--ink-60);opacity:1}
 .story-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:14px}
 .story-legend i{width:16px;height:16px;border-radius:4px;background:var(--lime);box-shadow:inset 0 0 0 1px var(--ink-15)}
+/* Each card is a teaser that opens into a panel (morph.js). The whole card is the button's click area, and it lifts
+   a little when the pointer is on it. */
+.story-teaser{position:relative;transition:box-shadow .3s var(--ease)}
+.story-teaser:has(.story-more:hover){box-shadow:0 22px 50px rgba(15,31,24,.12)}
+.story-more::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.story-more .ic{font-size:20px;font-weight:500}
+.story-dialog{width:min(680px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 48px);margin:auto;padding:0;border:0;border-radius:32px;background:transparent;color:var(--ink);overflow:hidden}
+.story-dialog::backdrop{background:rgba(15,31,24,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+/* the panel scrolls itself (not the dialog), so its scrollbar travels with it while it grows */
+.story-panel{position:relative;max-height:inherit;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+/* pinned to the panel's top right corner while its text scrolls; the margins take it out of the flow of the column */
+.story-close{--inset:clamp(24px,3vw,40px);position:sticky;top:calc(16px - var(--inset));align-self:flex-end;flex-shrink:0;margin:calc(16px - var(--inset)) calc(16px - var(--inset)) calc(var(--inset) - 76px) auto;z-index:1;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:var(--ink);color:var(--base);font-size:16px;cursor:pointer}
+.story-close:hover{background:var(--forest)}
+.story-panel :focus-visible{outline-color:var(--forest)}
+html:has(.story-dialog[open]){overflow:hidden} /* the page behind stays put while a panel is open */
+/* without JavaScript nothing opens, so each card shows its panel's text inline: the old full card */
+html:not(.js) .story-dialog,html:not(.js) .story-panel{display:contents}
+html:not(.js) .story-more,html:not(.js) .story-lead,html:not(.js) .story-close,
+html:not(.js) .story-panel > .story-figure,html:not(.js) .story-panel > .story-step,html:not(.js) .story-panel > h3{display:none}
+
+/* The morph itself (View Transitions, morph.js). The box and the drawing are shown at their own size and cut to the
+   shape as it grows, so nothing stretches: the old picture fades out as the new one is uncovered. */
+::view-transition-group(story-box),::view-transition-group(story-art),::view-transition-group(story-title),
+::view-transition-group(size-box),::view-transition-group(size-text){animation-duration:.5s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
+::view-transition-image-pair(story-box),::view-transition-image-pair(story-art),::view-transition-image-pair(size-box){overflow:hidden}
+::view-transition-image-pair(story-box){border-radius:32px}
+::view-transition-image-pair(story-art){border-radius:22px}
+::view-transition-image-pair(size-box){border-radius:16px}
+::view-transition-old(story-box),::view-transition-new(story-box),::view-transition-old(size-box),::view-transition-new(size-box),
+::view-transition-old(story-title),::view-transition-new(story-title),::view-transition-old(size-text),::view-transition-new(size-text){width:auto;height:auto;inset:0 auto auto 0;object-fit:none}
+::view-transition-old(story-art),::view-transition-new(story-art){width:auto;height:auto;inset:0;margin:auto;object-fit:none}
 
 /* products + configurator */
 .notice{padding:16px 20px;border-radius:16px;background:var(--sage);margin-bottom:20px}
@@ -250,6 +284,18 @@ body.menu-open{overflow:hidden}
 .mm-box:focus-within{box-shadow:inset 0 0 0 2px var(--forest)}
 .mm-box input{width:3.4em;border:0;background:transparent;font:inherit;font-weight:600;text-align:right;color:inherit;outline:0}
 .mm-box span{opacity:.62}
+/* the size button and the panel it grows into (configurator.js); the panel opens over the rows below it */
+.size-anchor{position:relative}
+.size-trigger{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;padding:0 8px 0 18px;border:0;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--ink-15);color:inherit;font:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer;transition:box-shadow .2s}
+.size-trigger:hover{box-shadow:inset 0 0 0 1px var(--ink-60)}
+.size-trigger:focus-visible{outline:3px solid var(--forest);outline-offset:2px}
+.size-edit{display:grid;place-items:center;flex-shrink:0;width:40px;height:40px;border-radius:50%;background:var(--lime);font-size:16px}
+.js .size-panel{position:absolute;top:0;left:0;right:0;z-index:6;display:grid;gap:18px;padding:16px 18px 18px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--ink-15),0 24px 50px rgba(15,31,24,.18)}
+.size-panel-head{display:flex;align-items:center;min-height:24px;font-size:15px;font-weight:600}
+.size-panel :focus-visible{outline-color:var(--forest)}
+.size-done{justify-self:end}
+html:not(.js) .size-panel{display:grid;gap:20px}
+html:not(.js) .size-panel-head,html:not(.js) .size-done{display:none}
 .swatches{display:flex;flex-wrap:wrap;gap:12px}
 .swatch{position:relative;width:40px;height:40px;border-radius:50%;background:var(--swatch);box-shadow:inset 0 0 0 1px rgba(15,31,24,.22);cursor:pointer}
 .swatch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
@@ -420,6 +466,7 @@ body.menu-open{overflow:hidden}
   .film figure{border-radius:20px}
   .config-preview{padding:14px;border-radius:24px}
   .story-card{border-radius:24px}
+  .story-dialog{width:calc(100% - 16px);max-height:calc(100dvh - 16px);border-radius:24px}
   .story-bars{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
   .story-bar span{grid-column:1/-1;margin-top:6px}
   .viewer-options > span{flex-basis:100%}
